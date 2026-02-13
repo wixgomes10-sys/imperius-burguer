@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio - Impérius Burguer</title>
+    <link rel="stylesheet" href="cardapio.css">
+</head>
+<body>
+
+    <header>
+        
+        <div class="logo-container">
+            <h1>IMPĒRIUS</h1>
+            <p class="subtitle">BURGUER</p>
+        </div>
+    </header>
+
+<main class="container">
+    <div class="tabs-container">
+        <button class="tab-btn active" onclick="openTab(event, 'lanches')">🍔 Lanches</button>
+        <button class="tab-btn" onclick="openTab(event, 'bebidas')">🥤 Bebidas</button>
+        <button class="tab-btn" onclick="openTab(event, 'adicionais')">➕ Adicionais</button>
+    </div>
+
+    <section id="lanches" class="tab-content active-content">
+        <h2 class="category-title">LANCHES</h2>
+        <div class="menu-grid" id="menu-lanches"></div>
+    </section>
+
+    <section id="bebidas" class="tab-content">
+        <h2 class="category-title">BEBIDAS</h2>
+        <div class="menu-grid" id="menu-bebidas"></div>
+    </section>
+
+    <section id="adicionais" class="tab-content">
+        <h2 class="category-title">ADICIONAIS</h2>
+        <div class="menu-grid" id="menu-adicionais"></div>
+    </section>
+</main>
+
+    <footer>
+        <div class="delivery-info">
+            <p>Delivery: <strong>(91) 99286-8544</strong></p>
+            <p class="motto">"O segredo é ter fé em Deus"</p>
+        </div>
+    </footer>
+    <div id="cart-button" onclick="toggleCart()">
+    🛒 <span id="cart-count">0</span>
+</div>
+
+<div id="cart-modal" class="modal">
+
+    <div class="modal-content">
+        <span class="close" onclick="toggleCart()">&times;</span>
+        
+        <h2>Seu Pedido</h2>
+        
+        <div id="cart-items"></div>
+        
+        <hr>
+        
+        <div class="checkout-form">
+            
+            <label for="client-name">Seu Nome:</label>
+            <input type="text" id="client-name" placeholder="Digite seu nome...">
+
+            <div class="delivery-options">
+                <label>
+                    <input type="radio" name="delivery-type" value="entrega" checked onclick="toggleAddress(true)"> 
+                    Entrega
+                </label>
+                <label>
+                    <input type="radio" name="delivery-type" value="retirada" onclick="toggleAddress(false)"> 
+                    Retirar no Local
+                </label>
+            </div>
+
+            <div id="address-box">
+                <label for="client-address">Endereço de Entrega:</label>
+                <textarea id="client-address" rows="3" placeholder="Rua, Número, Bairro e Ponto de Referência..."></textarea>
+            </div>
+        <div class="payment-grid">
+    <div class="pay-method selected" onclick="selectPayment('Dinheiro')">
+        💵 <span>Dinheiro</span>
+    </div>
+    <div class="pay-method" onclick="selectPayment('PIX')">
+        💎 <span>PIX</span>
+    </div>
+    <div class="pay-method" onclick="selectPayment('Cartão')">
+        💳 <span>Cartão</span>
+    </div>
+</div>
+
+<div id="change-box" class="payment-detail">
+    <label for="payment-change">Precisa de troco para quanto?</label>
+    <input type="text" id="payment-change" placeholder="Ex: R$ 50,00">
+</div>
+
+<div id="pix-info" class="payment-detail" style="display: none;">
+    <p style="color: #00e676; font-size: 0.9em;">
+        ✨ A chave PIX será enviada no WhatsApp: <strong>91992282349</strong>
+    </p>
+</div>
+
+<input type="hidden" id="selected-payment" value="Dinheiro">
+        </div>
+
+        <div class="cart-total">
+            <strong>Total: R$ <span id="cart-total-value">0,00</span></strong>
+        </div>
+        
+        <button class="btn-finish" onclick="finishOrder()">Finalizar via WhatsApp</button>
+    </div>
+</div>
+
+    <script src="cardapio.js"></script>
+</body>
+</html>
